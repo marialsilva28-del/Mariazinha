@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projeto Tamar — Nascimentos de Tartarugas Marinhas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="ocean-backdrop" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="container hero-content">
+        <div class="badge">Instituto Projeto Tamar • Conservação Marinha</div>
+        <h1>Nascimentos de Tartarugas Marinhas</h1>
+        <p class="hero-subtitle">
+          Acompanhe em tempo real quantos filhotes chegaram ao mar com segurança
+          pelas bases de monitoramento do Projeto Tamar no litoral brasileiro.
+        </p>
+
+        <section class="stats-grid" aria-label="Resumo de nascimentos">
+          <article class="stat-card stat-card--highlight">
+            <span class="stat-label">Total de filhotes nascidos</span>
+            <strong class="stat-value" id="total-filhotes">0</strong>
+            <span class="stat-hint">Filhotes guiados até o oceano</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Ninhos monitorados</span>
+            <strong class="stat-value" id="total-ninhos">0</strong>
+            <span class="stat-hint">Áreas de desova protegidas</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Registros publicados</span>
+            <strong class="stat-value" id="total-registros">0</strong>
+            <span class="stat-hint">Eventos registrados no banco</span>
+          </article>
+        </section>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-header">
+          <h2 id="form-title">Registrar novo nascimento</h2>
+          <p>Adicione um novo evento de eclosão às estatísticas oficiais.</p>
+        </div>
+
+        <form id="nascimento-form" class="birth-form">
+          <div class="field">
+            <label for="especie">Espécie de tartaruga</label>
+            <select id="especie" name="especie" required>
+              <option value="Tartaruga-cabeçuda (Caretta caretta)">
+                Tartaruga-cabeçuda (Caretta caretta)
+              </option>
+              <option value="Tartaruga-de-pente (Eretmochelys imbricata)">
+                Tartaruga-de-pente (Eretmochelys imbricata)
+              </option>
+              <option value="Tartaruga-oliva (Lepidochelys olivacea)">
+                Tartaruga-oliva (Lepidochelys olivacea)
+              </option>
+              <option value="Tartaruga-verde (Chelonia mydas)">
+                Tartaruga-verde (Chelonia mydas)
+              </option>
+              <option value="Tartaruga-de-couro (Dermochelys coriacea)">
+                Tartaruga-de-couro (Dermochelys coriacea)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="base_tamar">Base do Projeto Tamar</label>
+            <select id="base_tamar" name="base_tamar" required>
+              <option value="Praia do Forte (BA)">Praia do Forte (BA)</option>
+              <option value="Pirambu (SE)">Pirambu (SE)</option>
+              <option value="Fernando de Noronha (PE)">
+                Fernando de Noronha (PE)
+              </option>
+              <option value="Regência (ES)">Regência (ES)</option>
+              <option value="Ubatuba (SP)">Ubatuba (SP)</option>
+              <option value="Florianópolis (SC)">Florianópolis (SC)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="quantidade_filhotes">Filhotes nascidos</label>
+              <input
+                type="number"
+                id="quantidade_filhotes"
+                name="quantidade_filhotes"
+                min="1"
+                step="1"
+                placeholder="Ex: 110"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="ninhos_monitorados">Ninhos</label>
+              <input
+                type="number"
+                id="ninhos_monitorados"
+                name="ninhos_monitorados"
+                min="1"
+                step="1"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="data_nascimento">Data do nascimento</label>
+            <input
+              type="date"
+              id="data_nascimento"
+              name="data_nascimento"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea
+              id="observacoes"
+              name="observacoes"
+              rows="3"
+              placeholder="Detalhes da soltura, clima ou condição do ninho..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            Salvar nascimento
+          </button>
+
+          <p id="form-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="right-column">
+        <section class="panel species-panel" aria-labelledby="species-title">
+          <div class="panel-header">
+            <h2 id="species-title">Nascimentos por espécie</h2>
+            <p>Distribuição acumulada dos filhotes registrados.</p>
+          </div>
+          <div id="species-breakdown" class="species-list"></div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="panel-header list-header">
+            <div>
+              <h2 id="list-title">Histórico de nascimentos</h2>
+              <p>Registros armazenados em tempo real no Supabase.</p>
+            </div>
+            <div class="filter-wrap">
+              <label class="sr-only" for="filtro-especie">Filtrar por espécie</label>
+              <select id="filtro-especie">
+                <option value="todas">Todas as espécies</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="records-container" class="records-list">
+            <p class="empty-state">Carregando registros do Projeto Tamar...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Projeto Tamar • Painel de Monitoramento de Nascimentos — Conectado ao
+          Supabase
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
