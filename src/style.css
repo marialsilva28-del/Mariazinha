@@ -24,16 +24,22 @@ body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   color: var(--text-main);
-  background: var(--bg-sand);
+  background: var(--bg-deep);
   line-height: 1.5;
   min-height: 100vh;
 }
 
 .ocean-backdrop {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 360px;
-  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-ocean) 65%, #116a6e 100%);
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 34, 38, 0.56) 0%,
+      rgba(7, 56, 62, 0.36) 45%,
+      rgba(5, 38, 43, 0.62) 100%
+    ),
+    url('./assets/turtle-bg.jpg') center / cover no-repeat;
   z-index: -1;
 }
 
@@ -45,6 +51,7 @@ body {
 .hero {
   padding: 2.75rem 0 2rem;
   color: #ffffff;
+  text-shadow: 0 2px 14px rgba(2, 24, 28, 0.55);
 }
 
 .badge {
@@ -81,21 +88,23 @@ body {
 }
 
 .stat-card {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   color: var(--text-main);
   padding: 1.35rem 1.4rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  text-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
 }
 
 .stat-card--highlight {
-  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.94) 0%, rgba(15, 118, 110, 0.94) 100%);
   color: #ffffff;
-  border-color: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .stat-label {
@@ -130,9 +139,10 @@ body {
 }
 
 .panel {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   border-radius: var(--radius);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--shadow);
   padding: 1.5rem;
 }
@@ -349,7 +359,8 @@ textarea:focus {
 
 .footer {
   padding: 1.5rem 0 2.25rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(2, 24, 28, 0.65);
   font-size: 0.85rem;
   text-align: center;
 }
