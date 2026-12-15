@@ -609,6 +609,55 @@ textarea:focus {
   color: var(--text-muted);
 }
 
+.gallery-section {
+  padding-bottom: 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-card {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fbfdfc;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-card figcaption {
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gallery-card figcaption strong {
+  font-size: 0.94rem;
+  color: var(--bg-deep);
+}
+
+.gallery-card figcaption span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
