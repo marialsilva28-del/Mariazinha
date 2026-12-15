@@ -365,6 +365,250 @@ textarea:focus {
   text-align: center;
 }
 
+.info-section {
+  padding-bottom: 1.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.diet-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.counter-box {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.counter-box input {
+  width: 96px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.counter-btn {
+  width: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f0f9f8;
+  color: var(--bg-deep);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.counter-btn:hover {
+  background: var(--accent-soft);
+}
+
+.btn-secondary {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  background: #ffffff;
+  color: var(--accent-hover);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: #f0fdfa;
+}
+
+.diet-result {
+  margin-top: 1.1rem;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diet-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diet-habit-badge {
+  display: inline-flex;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.diet-total-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+}
+
+.diet-metric {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.diet-metric span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.diet-metric strong {
+  font-size: 1.08rem;
+  color: var(--bg-deep);
+}
+
+.diet-foods {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.diet-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sub-heading {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 0.98rem;
+  color: var(--bg-deep);
+}
+
+.diet-species-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.diet-mini-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  background: #fbfdfc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.diet-mini-card strong {
+  font-size: 0.9rem;
+  color: var(--bg-deep);
+}
+
+.diet-mini-meta {
+  font-size: 0.82rem;
+  color: var(--accent-hover);
+  font-weight: 700;
+}
+
+.diet-mini-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.nest-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.nest-metric {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #f0f9f8;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nest-metric-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nest-metric-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--bg-deep);
+}
+
+.conservation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.conservation-item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: #fbfdfc;
+  border: 1px solid var(--border);
+}
+
+.conservation-step {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+}
+
+.conservation-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--bg-deep);
+  margin-bottom: 0.15rem;
+}
+
+.conservation-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -378,7 +622,8 @@ textarea:focus {
 }
 
 @media (max-width: 860px) {
-  .main-layout {
+  .main-layout,
+  .info-grid {
     grid-template-columns: 1fr;
   }
 }

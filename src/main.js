@@ -11,8 +11,78 @@ const formEl = document.getElementById('nascimento-form');
 const submitBtnEl = document.getElementById('submit-btn');
 const feedbackEl = document.getElementById('form-feedback');
 const dataInputEl = document.getElementById('data_nascimento');
+const dietEspecieEl = document.getElementById('diet-especie');
+const dietFaseEl = document.getElementById('diet-fase');
+const dietDiasEl = document.getElementById('diet-dias');
+const dietQuantidadeEl = document.getElementById('diet-quantidade');
+const dietMinusEl = document.getElementById('diet-minus');
+const dietPlusEl = document.getElementById('diet-plus');
+const dietSyncBtnEl = document.getElementById('diet-sync-btn');
+const dietResultEl = document.getElementById('diet-result');
+const dietSpeciesCardsEl = document.getElementById('diet-species-cards');
+const nestTotalCountEl = document.getElementById('nest-total-count');
+const nestAvgHatchlingsEl = document.getElementById('nest-avg-hatchlings');
+
+const DIET_PROFILES = {
+  'Tartaruga-cabeçuda (Caretta caretta)': {
+    habito: 'Carnívora / Onívora',
+    grams: { filhote: 4, juvenil: 350, adulto: 1800 },
+    frequencia: {
+      filhote: '2 a 3x ao dia',
+      juvenil: '1 a 2x ao dia',
+      adulto: '1x ao dia',
+    },
+    alimentos:
+      'Caranguejos, moluscos, ouriços-do-mar, pequenos crustáceos e águas-vivas.',
+  },
+  'Tartaruga-de-pente (Eretmochelys imbricata)': {
+    habito: 'Espongívora',
+    grams: { filhote: 3.5, juvenil: 280, adulto: 1200 },
+    frequencia: {
+      filhote: '2 a 3x ao dia',
+      juvenil: '1 a 2x ao dia',
+      adulto: '1x ao dia',
+    },
+    alimentos:
+      'Esponjas marinhas de recifes de coral, anêmonas, corais moles e algas.',
+  },
+  'Tartaruga-oliva (Lepidochelys olivacea)': {
+    habito: 'Onívora',
+    grams: { filhote: 3.5, juvenil: 250, adulto: 1000 },
+    frequencia: {
+      filhote: '2 a 3x ao dia',
+      juvenil: '1 a 2x ao dia',
+      adulto: '1x ao dia',
+    },
+    alimentos:
+      'Camarões, caranguejos, pequenos peixes, moluscos e algas marinhas.',
+  },
+  'Tartaruga-verde (Chelonia mydas)': {
+    habito: 'Herbívora (adulta) / Onívora (filhote)',
+    grams: { filhote: 4, juvenil: 400, adulto: 2200 },
+    frequencia: {
+      filhote: '2 a 3x ao dia',
+      juvenil: '1 a 2x ao dia',
+      adulto: '1x ao dia',
+    },
+    alimentos:
+      'Filhotes consomem pequenos invertebrados e algas; juvenis e adultos alimentam-se de algas e gramas marinhas.',
+  },
+  'Tartaruga-de-couro (Dermochelys coriacea)': {
+    habito: 'Gelatinívora',
+    grams: { filhote: 5, juvenil: 600, adulto: 4000 },
+    frequencia: {
+      filhote: '2 a 3x ao dia',
+      juvenil: '1 a 2x ao dia',
+      adulto: '1x ao dia',
+    },
+    alimentos:
+      'Águas-vivas, salpas e outros organismos gelatinosos oceânicos.',
+  },
+};
 
 let registros = [];
+let contagemPorEspecie = new Map();
 
 function formatNumber(value) {
   return new Intl.NumberFormat('pt-BR').format(value);
@@ -40,6 +110,121 @@ function setFeedback(message, type = '') {
   if (type === 'error') feedbackEl.classList.add('feedback--error');
 }
 
+function formatGrams(grams) {
+  if (grams >= 1000) {
+    const kg = grams / 1000;
+    return `${new Intl.NumberFormat('pt-BR', {
+      maximumFractionDigits: 2,
+    }).format(kg)} kg`;
+  }
+  return `${new Intl.NumberFormat('pt-BR', {
+    maximumFractionDigits: 1,
+  }).format(grams)} g`;
+}
+
+function createMetricBox(label, value) {
+  const box = document.createElement('div');
+  box.className = 'diet-metric';
+  const labelEl = document.createElement('span');
+  labelEl.textContent = label;
+  const valueEl = document.createElement('strong');
+  valueEl.textContent = value;
+  box.append(labelEl, valueEl);
+  return box;
+}
+
+function renderDietCalculator() {
+  const especie = dietEspecieEl.value;
+  const fase = dietFaseEl.value;
+  const dias = Math.max(1, parseInt(dietDiasEl.value, 10) || 1);
+  const quantidade = Math.max(1, parseInt(dietQuantidadeEl.value, 10) || 1);
+  const profile = DIET_PROFILES[especie];
+
+  if (!profile) return;
+
+  const porcaoUnitaria = profile.grams[fase] ?? profile.grams.filhote;
+  const totalDiario = porcaoUnitaria * quantidade;
+  const totalPeriodo = totalDiario * dias;
+  const dbCount = contagemPorEspecie.get(especie) || 0;
+
+  dietResultEl.replaceChildren();
+
+  const top = document.createElement('div');
+  top.className = 'diet-result-top';
+
+  const titleEl = document.createElement('strong');
+  titleEl.textContent = `${especie} (${formatNumber(dbCount)} no banco)`;
+
+  const habitBadge = document.createElement('span');
+  habitBadge.className = 'diet-habit-badge';
+  habitBadge.textContent = profile.habito;
+
+  top.append(titleEl, habitBadge);
+
+  const metricsGrid = document.createElement('div');
+  metricsGrid.className = 'diet-total-box';
+  metricsGrid.append(
+    createMetricBox('Porção por tartaruga/dia', formatGrams(porcaoUnitaria)),
+    createMetricBox(
+      `Total diário (${formatNumber(quantidade)})`,
+      formatGrams(totalDiario)
+    ),
+    createMetricBox(
+      `Total em ${formatNumber(dias)} ${dias === 1 ? 'dia' : 'dias'}`,
+      formatGrams(totalPeriodo)
+    ),
+    createMetricBox('Frequência ideal', profile.frequencia[fase])
+  );
+
+  const foodsEl = document.createElement('p');
+  foodsEl.className = 'diet-foods';
+  const foodsLabel = document.createElement('strong');
+  foodsLabel.textContent = 'Alimentos ideais: ';
+  foodsEl.append(foodsLabel, profile.alimentos);
+
+  const noteEl = document.createElement('p');
+  noteEl.className = 'diet-note';
+  noteEl.textContent =
+    'Referência educativa para manejo e reabilitação. Na natureza, após a soltura, os filhotes buscam alimento espontaneamente no oceano.';
+
+  dietResultEl.append(top, metricsGrid, foodsEl, noteEl);
+}
+
+function renderDietSpeciesCards() {
+  dietSpeciesCardsEl.replaceChildren();
+
+  for (const [especie, profile] of Object.entries(DIET_PROFILES)) {
+    const count = contagemPorEspecie.get(especie) || 0;
+    const dailyTotal = count * profile.grams.filhote;
+
+    const card = document.createElement('div');
+    card.className = 'diet-mini-card';
+
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = especie;
+
+    const metaEl = document.createElement('span');
+    metaEl.className = 'diet-mini-meta';
+    metaEl.textContent =
+      count > 0
+        ? `${formatNumber(count)} filhotes • ${formatGrams(dailyTotal)}/dia (ref.)`
+        : `0 no banco • ${formatGrams(profile.grams.filhote)}/filhote/dia`;
+
+    const descEl = document.createElement('p');
+    descEl.className = 'diet-mini-desc';
+    descEl.textContent = `${profile.habito}: ${profile.alimentos}`;
+
+    card.append(nameEl, metaEl, descEl);
+    dietSpeciesCardsEl.appendChild(card);
+  }
+}
+
+function syncDietCountFromDb() {
+  const dbCount = contagemPorEspecie.get(dietEspecieEl.value) || 0;
+  dietQuantidadeEl.value = String(dbCount > 0 ? dbCount : 1);
+  renderDietCalculator();
+}
+
 function renderSummary(items) {
   const totalFilhotes = items.reduce(
     (sum, item) => sum + Number(item.quantidade_filhotes || 0),
@@ -54,11 +239,16 @@ function renderSummary(items) {
   totalNinhosEl.textContent = formatNumber(totalNinhos);
   totalRegistrosEl.textContent = formatNumber(items.length);
 
+  nestTotalCountEl.textContent = formatNumber(totalNinhos);
+  const mediaPorNinho = totalNinhos > 0 ? Math.round(totalFilhotes / totalNinhos) : 0;
+  nestAvgHatchlingsEl.textContent = `${formatNumber(mediaPorNinho)} filhotes`;
+
   const bySpecies = new Map();
   for (const item of items) {
     const current = bySpecies.get(item.especie) || 0;
     bySpecies.set(item.especie, current + Number(item.quantidade_filhotes || 0));
   }
+  contagemPorEspecie = bySpecies;
 
   speciesBreakdownEl.replaceChildren();
 
@@ -205,6 +395,8 @@ async function loadNascimentos() {
 
   registros = data || [];
   renderSummary(registros);
+  renderDietSpeciesCards();
+  syncDietCountFromDb();
   updateFilterOptions(registros);
   renderRecords();
 }
@@ -259,6 +451,25 @@ formEl.addEventListener('submit', async (event) => {
 });
 
 filtroEspecieEl.addEventListener('change', renderRecords);
+dietEspecieEl.addEventListener('change', syncDietCountFromDb);
+dietFaseEl.addEventListener('change', renderDietCalculator);
+dietDiasEl.addEventListener('input', renderDietCalculator);
+dietQuantidadeEl.addEventListener('input', renderDietCalculator);
+dietSyncBtnEl.addEventListener('click', syncDietCountFromDb);
 
+dietMinusEl.addEventListener('click', () => {
+  const current = parseInt(dietQuantidadeEl.value, 10) || 1;
+  dietQuantidadeEl.value = String(Math.max(1, current - 1));
+  renderDietCalculator();
+});
+
+dietPlusEl.addEventListener('click', () => {
+  const current = parseInt(dietQuantidadeEl.value, 10) || 1;
+  dietQuantidadeEl.value = String(current + 1);
+  renderDietCalculator();
+});
+
+renderDietCalculator();
+renderDietSpeciesCards();
 setTodayDefault();
 loadNascimentos();

@@ -172,6 +172,193 @@
       </div>
     </main>
 
+    <section class="container info-section" aria-labelledby="alimentacao-title">
+      <div class="info-grid">
+        <article class="panel diet-panel">
+          <div class="panel-header">
+            <h2 id="alimentacao-title">Contagem e Alimentação Ideal por Espécie</h2>
+            <p>
+              Calcule a quantidade de alimento de referência com base na contagem
+              de tartarugas registradas no banco ou simule qualquer quantidade.
+            </p>
+          </div>
+
+          <div class="diet-controls">
+            <div class="field">
+              <label for="diet-especie">Tipo de tartaruga (espécie)</label>
+              <select id="diet-especie">
+                <option value="Tartaruga-cabeçuda (Caretta caretta)">
+                  Tartaruga-cabeçuda (Caretta caretta)
+                </option>
+                <option value="Tartaruga-de-pente (Eretmochelys imbricata)">
+                  Tartaruga-de-pente (Eretmochelys imbricata)
+                </option>
+                <option value="Tartaruga-oliva (Lepidochelys olivacea)">
+                  Tartaruga-oliva (Lepidochelys olivacea)
+                </option>
+                <option value="Tartaruga-verde (Chelonia mydas)">
+                  Tartaruga-verde (Chelonia mydas)
+                </option>
+                <option value="Tartaruga-de-couro (Dermochelys coriacea)">
+                  Tartaruga-de-couro (Dermochelys coriacea)
+                </option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="diet-fase">Fase de vida</label>
+                <select id="diet-fase">
+                  <option value="filhote">Filhote (em cuidado)</option>
+                  <option value="juvenil">Juvenil (reabilitação)</option>
+                  <option value="adulto">Adulto (referência)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="diet-dias">Período (dias)</label>
+                <input
+                  type="number"
+                  id="diet-dias"
+                  min="1"
+                  max="365"
+                  step="1"
+                  value="1"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="diet-quantidade">Contagem de tartarugas</label>
+              <div class="counter-box">
+                <button
+                  type="button"
+                  class="counter-btn"
+                  id="diet-minus"
+                  aria-label="Diminuir contagem de tartarugas"
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  id="diet-quantidade"
+                  min="1"
+                  step="1"
+                  value="1"
+                />
+                <button
+                  type="button"
+                  class="counter-btn"
+                  id="diet-plus"
+                  aria-label="Aumentar contagem de tartarugas"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  id="diet-sync-btn"
+                >
+                  Usar total do banco
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="diet-result" class="diet-result"></div>
+
+          <div class="diet-table-wrap">
+            <h3 class="sub-heading">Resumo ideal por espécie (com contagem do banco)</h3>
+            <div id="diet-species-cards" class="diet-species-cards"></div>
+          </div>
+        </article>
+
+        <article class="panel conservation-panel" aria-labelledby="conservacao-title">
+          <div class="panel-header">
+            <h2 id="conservacao-title">Como Conservar os Ninhos das Tartarugas</h2>
+            <p>
+              Boas práticas inspiradas no manejo do Projeto Tamar para garantir que
+              cada ninho protegido gere novos filhotes no mar.
+            </p>
+          </div>
+
+          <div class="nest-metrics">
+            <div class="nest-metric">
+              <span class="nest-metric-label">Ninhos protegidos</span>
+              <strong class="nest-metric-value" id="nest-total-count">0</strong>
+            </div>
+            <div class="nest-metric">
+              <span class="nest-metric-label">Média por ninho</span>
+              <strong class="nest-metric-value" id="nest-avg-hatchlings">0 filhotes</strong>
+            </div>
+          </div>
+
+          <ul class="conservation-list">
+            <li class="conservation-item">
+              <span class="conservation-step">1</span>
+              <div>
+                <strong>Evite iluminação artificial na praia</strong>
+                <p>
+                  Luzes de postes, casas, celulares e lanternas desorientam os filhotes,
+                  que seguem o reflexo natural da lua no oceano.
+                </p>
+              </div>
+            </li>
+            <li class="conservation-item">
+              <span class="conservation-step">2</span>
+              <div>
+                <strong>Não toque, escave ou mova os ovos</strong>
+                <p>
+                  Os ovos são sensíveis à rotação e mudança de temperatura. Somente
+                  equipes autorizadas do Projeto Tamar devem manejar ninhos em risco.
+                </p>
+              </div>
+            </li>
+            <li class="conservation-item">
+              <span class="conservation-step">3</span>
+              <div>
+                <strong>Respeite estacas e áreas cercadas</strong>
+                <p>
+                  Não finque guarda-sóis, não faça fogueiras e não trafegue com
+                  veículos sobre áreas de desova sinalizadas na areia.
+                </p>
+              </div>
+            </li>
+            <li class="conservation-item">
+              <span class="conservation-step">4</span>
+              <div>
+                <strong>Deixe os filhotes caminharem sozinhos até o mar</strong>
+                <p>
+                  A caminhada na areia fortalece as nadadeiras e ajuda a tartaruga a
+                  memorizar a praia natal para futuras desovas.
+                </p>
+              </div>
+            </li>
+            <li class="conservation-item">
+              <span class="conservation-step">5</span>
+              <div>
+                <strong>Recolha o lixo e tampe buracos na areia</strong>
+                <p>
+                  Sacolas plásticas no mar parecem águas-vivas (alimento das
+                  tartarugas), e buracos na areia prendem os recém-nascidos.
+                </p>
+              </div>
+            </li>
+            <li class="conservation-item">
+              <span class="conservation-step">6</span>
+              <div>
+                <strong>Mantenha distância e acione o monitoramento</strong>
+                <p>
+                  Ao avistar uma fêmea desovando ou rastros na areia, observe em
+                  silêncio, sem flash, e avise a base do Projeto Tamar mais próxima.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <footer class="footer">
       <div class="container">
         <p>
